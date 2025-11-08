@@ -1,25 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import SearchForm from "./components/SearchForm";
+import AddUser from "./components/AddUser";
+import ResultTable from "./components/ResultTable";
+import "./App.css";
 
-function App() {
+export default function App() {
+  const [keyword, setKeyword] = useState("");
+  const [newUser, setNewUser] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Quản lý người dùng</h1>
+      <SearchForm onChangeValue={setKeyword} />
+      <AddUser onAdd={setNewUser} />
+      <ResultTable keyword={keyword} user={newUser} onAdded={() => setNewUser(null)} />
     </div>
   );
 }
-
-export default App;
